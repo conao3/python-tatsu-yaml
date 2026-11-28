@@ -1,4 +1,12 @@
-# tatsuyaml
+<p align="center"><img src="docs/assets/banner.png" alt="tatsuyaml: A Python parser built with TatSu that reads JSON now, with YAML planned" width="880"></p>
+
+<p align="center"><strong>A Python parser built with TatSu that reads JSON now, with YAML planned</strong></p>
+
+<p align="center"><a href="https://github.com/conao3/python-tatsu-yaml/actions/workflows/ci.yml"><img src="https://github.com/conao3/python-tatsu-yaml/actions/workflows/ci.yml/badge.svg?branch=master" alt="CI"></a> <a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/python-tatsu-yaml" alt="License"></a> <a href="https://github.com/conao3/python-tatsu-yaml/stargazers"><img src="https://img.shields.io/github/stars/conao3/python-tatsu-yaml?style=flat" alt="GitHub stars"></a></p>
+
+<p align="center"><a href="#features">Features</a> | <a href="#installation">Installation</a> | <a href="#usage">Usage</a> | <a href="#license">License</a></p>
+
+<h1>tatsuyaml</h1>
 
 A YAML parser built with [TatSu](https://github.com/neogeny/TatSu), a Python library for parsing expression grammars.
 
