@@ -1,9 +1,10 @@
+import pathlib
+
 import tatsu
 
 class Parser:
     def __init__(self):
-        with open("./src/tatsuyaml/lib/grammar.ebnf") as f:
-            grammar = f.read()
+        grammar = pathlib.Path(__file__).with_name("grammar.ebnf").read_text()
 
         self.model = tatsu.compile(grammar)
 
