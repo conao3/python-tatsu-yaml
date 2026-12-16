@@ -1,6 +1,6 @@
 @@grammar::YAML
 
-@@whitespace :: //
+@@whitespace :: /[ \t\n\r]+/
 
 
 start =
@@ -27,10 +27,8 @@ jsonvalue_ =
     | string
     ;
 
-number = float | int;
-int = /[0-9]+/ ;
-float = /[0-9]+\.[0-9]+/ ;
-string = /"[^"]*"/ ;
+number = /-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/ ;
+string = /"(?:[^"\\\x00-\x1f]|\\(?:["\\\/bfnrt]|u[0-9a-fA-F]{4}))*"/ ;
 true = /true/ ;
 false = /false/ ;
 null = /null/ ;

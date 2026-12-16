@@ -1,14 +1,15 @@
-from . import parser
+from typing import Any
 
+from . import parser
 
 parser_ = parser.Parser()
 
 
-def READ(x: str) -> list[str]:
+def READ(x: str) -> list[Any]:
     return parser_.read(x)
 
 
-def EVAL(x: list[str], env: dict) -> str:
+def EVAL(x: list[Any], env: dict) -> str:
     return str(x)
 
 

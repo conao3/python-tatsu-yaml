@@ -8,15 +8,16 @@
 
 <h1>tatsuyaml</h1>
 
-A YAML parser built with [TatSu](https://github.com/neogeny/TatSu), a Python library for parsing expression grammars.
+A JSON parser built with [TatSu](https://github.com/neogeny/TatSu), a Python library for parsing expression grammars.
 
-The parser currently accepts JSON input only. The YAML grammar is not implemented yet.
+The parser supports JSON only. A YAML grammar is planned.
 
 ## Features
 
 - Parse JSON input using TatSu's PEG parser (YAML grammar is planned)
-- Interactive REPL with command history
-- File-based parsing via CLI
+- Interactive REPL with command history when Python has readline support
+- Parse JSON from a UTF-8 file or standard input
+- Decode JSON into native Python values
 
 ## Requirements
 
@@ -57,15 +58,38 @@ Start the interactive REPL by running:
 tatsuyaml
 ```
 
-This opens a prompt where you can enter JSON content and see the parsed output. Command history is saved to `~/.tatsuyaml_history`.
+Enter one JSON value per line to see its raw parse tree. On systems with
+readline, command history is saved to `~/.tatsuyaml_history`.
 
-### Parse a File
+### Parse a File or Standard Input
 
-Parse a JSON file directly:
+The CLI prints the raw parse tree to standard output. Invalid JSON and file
+errors are reported on standard error and exit with status 1.
 
 ```bash
 tatsuyaml -i path/to/file.json
+printf '%s\n' '{"enabled": true}' | tatsuyaml -i -
 ```
+
+The same commands work with `python -m tatsuyaml` in place of `tatsuyaml`.
+
+### Use the Python API
+
+```python
+from tatsuyaml.lib.parser import Parser
+
+parser = Parser()
+assert parser.loads('{"enabled": true, "items": [1, null]}') == {
+    "enabled": True,
+    "items": [1, None],
+}
+assert parser.read("true") == ["", "true", ""]
+```
+
+`loads()` returns regular Python values. If an object repeats a key, the last
+value wins. Use `read()` for the existing raw TatSu tree, which preserves token
+spellings such as `1e2` and `"\u0041"`. Both methods raise
+`tatsu.exceptions.FailedParse` for invalid JSON syntax.
 
 ## License
 

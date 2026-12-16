@@ -1,12 +1,13 @@
 [build-system]
-requires = ["setuptools", "setuptools_scm"]
+requires = ["setuptools>=77", "setuptools_scm>=8"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "tatsuyaml"
-description = "YAML parser powered by TatSu"
+description = "JSON parser powered by TatSu, with YAML support planned"
 readme = "README.md"
-license = {file = "LICENSE"}
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 classifiers = [
     "Programming Language :: Python :: 3.12",
 ]
@@ -28,14 +29,14 @@ dev = [
 [tool.setuptools]
 package-dir = {"" = "src"}
 
-[tool.setuptools.dynamic]
-version = {attr = "tatsuyaml.version.version"}
+[tool.setuptools.package-data]
+"tatsuyaml.lib" = ["grammar.ebnf"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
 [tool.setuptools_scm]
-write_to = "src/tatsuyaml/version.py"
+version_file = "src/tatsuyaml/version.py"
 
 [tools.black]
 line-length = 100

@@ -1,2 +1,3 @@
-from . import main
-from . import parser
+from . import main, parser
+
+__all__ = ["main", "parser"]
