@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/assets/banner.png" alt="tatsuyaml: A Python parser built with TatSu that reads JSON now, with YAML planned" width="880"></p>
+<p align="center"><img src="docs/assets/banner.png" alt="tatsu-yaml: A Python parser built with TatSu that reads JSON now, with YAML planned" width="880"></p>
 
 <p align="center"><strong>A Python parser built with TatSu that reads JSON now, with YAML planned</strong></p>
 
@@ -6,7 +6,7 @@
 
 <p align="center"><a href="#features">Features</a> | <a href="#installation">Installation</a> | <a href="#usage">Usage</a> | <a href="#license">License</a></p>
 
-<h1>tatsuyaml</h1>
+<h1>tatsu-yaml</h1>
 
 A JSON parser built with [TatSu](https://github.com/neogeny/TatSu), a Python library for parsing expression grammars.
 
